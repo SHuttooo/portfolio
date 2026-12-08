@@ -59,7 +59,7 @@ const headings=mainBlocks.flatMap((block:any,index:number)=>{
         </details>
         </div>
         {hasHero&&<figure class="project-header-media">
-          {p.preview?<Blocks blocks={[{type:'video',src:p.preview}]}/>:<img src={media(p.thumb)} alt={p.titleFr} decoding="async"/>}
+          {p.preview?<Blocks blocks={[{type:'video',src:p.preview}]}/>:p.thumbEn?<><img class="thumb-fr" src={media(p.thumb)} alt={p.titleFr} decoding="async"/><img class="thumb-en" src={media(p.thumbEn)} alt={p.titleEn} decoding="async"/></>:<img src={media(p.thumb)} alt={p.titleFr} decoding="async"/>}
           <figcaption><span class="fr">{p.preview?'Démonstration du projet':'Aperçu du projet'}</span><span class="en">{p.preview?'Project demonstration':'Project overview'}</span></figcaption>
         </figure>}
        </header>

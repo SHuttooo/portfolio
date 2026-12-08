@@ -9,11 +9,12 @@ export function esc(s: string): string {
  * Convertit le mini-markup des blocs texte en HTML — identique à l'ancien site :
  *   "## Titre"  -> <h3 class="block-section-title">
  *   "**gras**"  -> <strong>
+ *   "[texte](https://…)" -> lien externe
  *   "\n"        -> <br>
  *   "\n\n"      -> nouveau paragraphe
  */
 export function renderText(content: string): string {
-  const inline=(text:string)=>esc(text).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*([^*]+)\*/g,'<em>$1</em>').replace(/`([^`]+)`/g,'<code>$1</code>');
+  const inline=(text:string)=>esc(text).replace(/\[([^\]]+)\]\((https:\/\/[^)\s"]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*([^*]+)\*/g,'<em>$1</em>').replace(/`([^`]+)`/g,'<code>$1</code>');
   return content.split('\n\n').filter(Boolean).map(p=>{
     if(p.startsWith('## '))return `<h2 class="block-section-title">${inline(p.slice(3))}</h2>`;
     if(p.startsWith('- '))return `<ul>${p.split('\n').map(line=>`<li>${inline(line.replace(/^- /,''))}</li>`).join('')}</ul>`;

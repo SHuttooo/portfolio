@@ -1,0 +1,71 @@
+{
+  "id": "bipede",
+  "date": "2026-10-18",
+  "titleFr": "Locomotion bipède : apprendre à marcher en simulation",
+  "titleEn": "Biped Locomotion: learning to walk in simulation",
+  "category": "robotics",
+  "source": "robotech",
+  "featured": true,
+  "descFr": "Les jambes d'un robot humanoïde, avec Maxime Bondil et Nicolas Durand, au sein de Robotech, l'association de robotique de Sorbonne Université. Une politique PPO entraînée entièrement en simulation sur MuJoCo MJX fait marcher le robot tout droit, de côté et tourner à la manette. Le projet est en pause pour l'instant, avant la partie matérielle.",
+  "descEn": "The legs of a humanoid robot, with Maxime Bondil and Nicolas Durand, at Robotech, the robotics club of Sorbonne University. A PPO policy trained entirely in simulation with MuJoCo MJX makes the robot walk straight, sideways and turn on joystick command. The project is on hold for now, before the hardware stage.",
+  "stack": [
+    "MuJoCo MJX",
+    "PPO",
+    "Apprentissage par renforcement",
+    "Simulation GPU",
+    "K-Bot (K-Scale Labs)"
+  ],
+  "thumb": "bipede/images/marche-droite-v4.jpg",
+  "preview": "bipede/videos/marche-droite-v4.mp4",
+  "link": "https://www.linkedin.com/feed/update/urn:li:activity:7517575087672393728/",
+  "wip": true,
+  "blocks": [
+    {
+      "type": "text",
+      "contentFr": "## Le projet\n\nAvec **Maxime Bondil** et **Nicolas Durand**, on travaille sur les jambes d'un robot humanoïde. C'est un projet mené sur notre temps libre depuis septembre 2026, au sein de **Robotech**, l'association de robotique de Sorbonne Université.\n\nOn est partis des jambes du **K-Bot de K-Scale Labs**, un humanoïde open source. En simulation, le robot a 5 axes par jambe (10 moteurs). Sur le robot à construire, on ajoute à chaque cheville un 6e axe, le roulis, pour qu'il puisse se rattraper quand on le pousse de côté.\n\nLe 15 octobre, le robot avançait à peine en traînant les pieds. Quelques jours plus tard, en simulation, il marchait tout droit, de côté et tournait à la commande de la manette.\n\nCe qu'on cherche, dans l'ordre : d'abord que le robot tienne debout en dépensant le moins d'énergie possible et encaisse une poussée de 80 N, ensuite qu'il marche à la manette (vitesse, cap, rotation). On vise une démarche proche de celle d'un humain : de grands pas, alternés et symétriques, fluides, peu coûteux en énergie, et une marche bien droite quand on lui demande d'aller tout droit.",
+      "contentEn": "## The project\n\nWith **Maxime Bondil** and **Nicolas Durand**, we are working on the legs of a humanoid robot. We have been doing it in our free time since September 2026, at **Robotech**, the robotics club of Sorbonne University.\n\nWe started from the legs of the **K-Bot by K-Scale Labs**, an open-source humanoid. In simulation the robot has 5 axes per leg (10 actuators). On the robot we want to build, each ankle gets a 6th axis, roll, so it can catch itself when pushed sideways.\n\nOn 15 October the robot could barely shuffle forward. A few days later, in simulation, it walked straight, sideways and turned on joystick command.\n\nWhat we want, in order: first, the robot should stand while spending as little energy as possible and absorb an 80 N push; then it should walk on joystick command (speed, heading, turning). We aim for a human-like gait: long, alternating, symmetric steps, smooth and energy-efficient, and a straight line when asked to go straight."
+    },
+    {
+      "type": "image",
+      "src": "bipede/images/chrono.jpg",
+      "captionFr": "Marche tout droit à 0,5 m/s en simulation, une image tous les 0,125 s (essai 60, 18 octobre 2026). Images non retouchées.",
+      "captionEn": "Walking straight at 0.5 m/s in simulation, one frame every 0.125 s (run 60, 18 October 2026). Raw frames."
+    },
+    {
+      "type": "text",
+      "contentFr": "## Comment on l'entraîne\n\n- **Simulation** : MuJoCo MJX sur une carte graphique AMD 7900 XTX (ROCm), 4 096 robots simulés en parallèle, environ 33 000 décisions par seconde.\n- **Apprentissage** : PPO. Toutes les 20 ms, un réseau de neurones lit les capteurs et sort 10 valeurs, une par moteur. Ces valeurs sont lissées puis converties en angles visés, qu'un régulateur PD suit toutes les 2 ms.\n- **Récompenses** : on préfère des récompenses simples, proches de ce que l'évolution favorise (avancer, ne pas tomber, dépenser peu), avec un coût d'énergie réaliste, plutôt qu'une démarche imposée à l'avance.\n- **Mesure** : chaque essai passe sur le même banc de test (suivi des commandes, poussées, analyse de la démarche pied par pied). On juge aussi la marche à l'œil.\n- **Durée** : 60 à 80 millions de décisions pour tester un réglage, 100 à 160 millions pour un essai final.",
+      "contentEn": "## How we train it\n\n- **Simulation**: MuJoCo MJX on an AMD 7900 XTX GPU (ROCm), 4,096 robots simulated in parallel, about 33,000 decisions per second.\n- **Learning**: PPO. Every 20 ms, a neural network reads the sensors and outputs 10 values, one per motor. These are smoothed and turned into target angles that a PD controller tracks every 2 ms.\n- **Rewards**: we prefer simple rewards, close to what evolution favours (move forward, don't fall, spend little energy), with a realistic energy cost, rather than a gait imposed in advance.\n- **Measurement**: every run goes through the same test bench (command tracking, pushes, foot-by-foot gait analysis). We also judge the walk by eye.\n- **Duration**: 60 to 80 million decisions to test a setting, 100 to 160 million for a final run."
+    },
+    {
+      "type": "video-duo",
+      "videos": [
+        {
+          "src": "bipede/videos/manette.mp4",
+          "captionFr": "À la manette : avancer, se décaler, faire demi-tour sur place. Un seul réseau de neurones fait tout.",
+          "captionEn": "On the joystick: walk forward, step sideways, turn on the spot. One neural network does it all."
+        },
+        {
+          "src": "bipede/videos/poussees.mp4",
+          "captionFr": "On le pousse à 60 N, de face ou de côté, et il reste debout. L'objectif est 80 N.",
+          "captionEn": "Pushed at 60 N, from the front or the side, it stays up. The target is 80 N."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "contentFr": "## Ce qu'on a appris\n\nEn plus de 60 entraînements :\n\n- En récompensant la longueur de pas de chaque pied, le robot avançait avec un pied et traînait l'autre. Imposer une symétrie miroir n'a pas suffi. Récompenser seulement le plus court des deux derniers pas a obligé les deux jambes à faire le même pas.\n- Une pénalité liée au mouvement rend l'immobilité rentable : le robot apprend à ne plus bouger.\n- Une démarche apprise tôt ne change presque plus ensuite, et reprendre un réseau déjà entraîné avec une nouvelle récompense provoque des mises à jour brutales.\n- Une récompense doit porter sur ce que le robot peut observer.\n- Sans pénalité sur les commandes moteur trop brusques, les jambes tremblent, même quand la marche a l'air correcte.\n- Changer une seule chose par essai et tester chaque politique sur les mêmes scénarios nous a fait gagner plus de temps que n'importe quelle idée astucieuse.",
+      "contentEn": "## What we learned\n\nOver 60+ training runs:\n\n- Rewarding each foot's step length, the robot strode with one foot and dragged the other. Mirror symmetry was not enough. Rewarding only the shorter of the last two steps forced both legs to stride equally.\n- A penalty tied to motion makes standing still profitable: the robot learns not to move.\n- A gait learned early barely changes afterwards, and resuming a trained network with a new reward causes abrupt updates.\n- A reward should be based on what the robot can observe.\n- Without a penalty on abrupt motor commands, the legs jitter even when the walk looks fine.\n- Changing one thing per run and testing every policy on the same scenarios saved us more time than any clever idea."
+    },
+    {
+      "type": "video",
+      "src": "bipede/videos/progression.mp4",
+      "captionFr": "Du premier pas hésitant au pas régulier, en quatre jours d'entraînement.",
+      "captionEn": "From the first hesitant step to a steady stride, in four days of training."
+    },
+    {
+      "type": "text",
+      "contentFr": "## Où on en est\n\nPour une consigne de 1,0 m/s, la vitesse mesurée est passée de 0,43 à 0,92 m/s entre notre première et notre dernière politique. Avec la récompense du pas le plus court, le robot fait des pas de 11 et 13 cm à 0,5 m/s, de 17 et 17 cm à 0,8 m/s, à 3,7 pas par seconde, et s'écarte de 9 cm de sa ligne.\n\nCe qui ne va pas encore : le robot encaisse des poussées de 60 N à l'arrêt, mais tombe à chaque fois à 80 N, et il marche un peu plus vite que la vitesse demandée. La prochaine piste est de pénaliser les chocs trop forts au sol, au-delà d'environ 1,5 fois son poids.\n\nEnsuite vient le vrai robot : le K-Bot modifié sous le genou, avec un 6e moteur par jambe pour le roulis de cheville. Le travail à 5 moteurs sert à mettre la méthode au point, avant de la refaire à 6. La fabrication est prévue au FabLab de Sorbonne Université : un banc moteur, puis une jambe, puis le robot debout sous portique, avec 12 moteurs RobStride, des pièces imprimées en PA6-CF et une carte NVIDIA Jetson. Cette étape dépend d'un financement, et **le projet est en pause pour l'instant.**\n\nLa marche en simulation est présentée dans [mon post LinkedIn](https://www.linkedin.com/feed/update/urn:li:activity:7517575087672393728/).\n\nPour financer la construction, on a demandé une subvention à la CVEC de Sorbonne Université. Notre page de demande, faite à trois avec Maxime Bondil et Nicolas Durand, détaille le robot, le budget et les étapes : [bipede.matthieu-vinet.fr](https://bipede.matthieu-vinet.fr).",
+      "contentEn": "## Where we are\n\nAt 1.0 m/s commanded, measured speed went from 0.43 to 0.92 m/s between our first and latest policy. With the shorter-step reward, the robot takes 11 and 13 cm steps at 0.5 m/s and 17 and 17 cm steps at 0.8 m/s, at 3.7 steps per second, drifting 9 cm from its line.\n\nWhat is not there yet: the robot holds 60 N pushes standing but falls every time at 80 N, and it walks slightly faster than commanded. The next idea is to penalise hard ground impacts above about 1.5 times its weight.\n\nThen comes the real robot: the K-Bot modified below the knee, with a 6th motor per leg for ankle roll. The 5-motor work is there to settle the method before doing it again with 6. Building is planned at the Sorbonne University FabLab: a motor test bench, then one leg, then the robot standing under a gantry, with 12 RobStride actuators, PA6-CF printed parts and an NVIDIA Jetson board. That step depends on funding, and **the project is on hold for now.**\n\nThe simulated walk is shown in [my LinkedIn post](https://www.linkedin.com/feed/update/urn:li:activity:7517575087672393728/).\n\nTo fund the build, we applied for a CVEC grant from Sorbonne University. Our application page, written by the three of us with Maxime Bondil and Nicolas Durand, details the robot, the budget and the milestones: [bipede.matthieu-vinet.fr](https://bipede.matthieu-vinet.fr)."
+    }
+  ]
+}

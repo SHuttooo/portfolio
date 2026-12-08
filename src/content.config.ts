@@ -25,6 +25,7 @@ const projects = defineCollection({
     descEn: z.string(),
     stack: z.array(z.string()).optional().default([]),
     thumb: z.string().nullable().optional(),
+    thumbEn: z.string().optional(),
     link: z.string().nullable().optional(),
     linkLabel: z.string().optional(),
     // Les blocs sont typés librement (rendus par Blocks.astro qui gère chaque type).

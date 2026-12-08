@@ -11,7 +11,7 @@ function applyLang() {
   document.documentElement.lang=lang;
   document.querySelectorAll('title[data-fr],meta[data-fr]').forEach(el=>{if(el.tagName==='TITLE')el.textContent=el.dataset[lang];else el.content=el.dataset[lang];});
   const locale=document.querySelector('meta[property="og:locale"]');if(locale)locale.content=lang==='en'?'en_GB':'fr_FR';
-  document.querySelectorAll('a[onclick*=goCV]').forEach(a=>{a.href='/cv-matthieu-vinet-'+lang+'.pdf';});
+  document.querySelectorAll('a[onclick*=goCV]').forEach(a=>{a.href='/cv-matthieu-vinet-'+lang+'-v12.pdf';});
   document.querySelectorAll('.preview').forEach(el=>el.dispatchEvent(new Event('update-preview-label')));
   document.querySelectorAll('.style-picker').forEach(el=>el.dispatchEvent(new Event('update-style-label')));
   document.querySelectorAll('.lang-sw button[data-l]').forEach((b) => b.classList.toggle('on', b.dataset.l === lang));
@@ -73,7 +73,7 @@ document.addEventListener('keydown', (e) => {
 
 // ── CV (langue active) ──
 function goCV(e) {
-  e.currentTarget.href = lang === 'en' ? '/cv-matthieu-vinet-en.pdf' : '/cv-matthieu-vinet-fr.pdf';
+  e.currentTarget.href = lang === 'en' ? '/cv-matthieu-vinet-en-v12.pdf' : '/cv-matthieu-vinet-fr-v12.pdf';
   return true;
 }
 window.goCV = goCV;

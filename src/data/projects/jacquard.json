@@ -1,0 +1,86 @@
+{
+  "id": "jacquard",
+  "titleFr": "Jacquard, mon assistant IA auto-hébergé",
+  "titleEn": "Jacquard, my self-hosted AI assistant",
+  "category": "software",
+  "source": "perso",
+  "featured": true,
+  "featuredLayout": "standard",
+  "date": "2026-12",
+  "descFr": "Un projet perso pour tester une idée : faire travailler ensemble plusieurs IA (Claude, ChatGPT, Gemini) chez moi, sur mon NAS, avec les abonnements que j'ai déjà et sans clé API. Un orchestrateur répartit le travail entre des agents aux rôles définis, chaque projet garde son contexte et son suivi, et rien d'important (mail, paiement, suppression) ne part sans mon accord. Je l'améliore au fur et à mesure de mes besoins. Le code est open source, sous licence AGPL-3.0.",
+  "descEn": "A personal project to test an idea: getting several AIs (Claude, ChatGPT, Gemini) to work together at home, on my NAS, with the subscriptions I already pay for and no API key. An orchestrator splits the work between agents with defined roles, each project keeps its own context and tracking, and nothing important (email, payment, deletion) goes out without my approval. I improve it step by step as my needs change. The code is open source under the AGPL-3.0 license.",
+  "thumbEn": "jacquard/images/couverture-en.jpg",
+  "stack": [
+    "Node.js",
+    "JavaScript",
+    "SQLite",
+    "MCP",
+    "Docker",
+    "Electron",
+    "Agents IA"
+  ],
+  "thumb": "jacquard/images/couverture.jpg",
+  "link": "https://github.com/SHuttooo/jacquard",
+  "wip": true,
+  "blocks": [
+    {
+      "type": "text",
+      "contentFr": "## Pourquoi ce projet\n\nChaque IA a ses points forts, mais aucune ne connaît mes autres projets : il faut tout réexpliquer à chaque conversation. Les outils d'agents qui existent déjà sont très bons pour une tâche précise, écrire du code, et restent liés à un seul fournisseur.\n\nJ'ai voulu essayer autre chose : un assistant qui garde le contexte de chaque projet, qui peut confier un long travail à plusieurs agents, et que je peux modifier comme je veux. C'est d'abord un bac à sable. J'essaie des idées, je regarde si elles donnent de bons résultats et un workflow agréable, je garde ce qui marche et je l'améliore au fil de mes besoins.",
+      "contentEn": "## Why this project\n\nEach AI has its strengths, but none of them knows about my other projects, so I had to explain everything again in every conversation. Existing agent tools are very good at one specific job, writing code, and stay tied to a single provider.\n\nI wanted to try something else: an assistant that keeps the context of each project, can hand a long piece of work to several agents, and that I can shape the way I want. It is first of all a sandbox. I try ideas, see whether they give good results and a pleasant workflow, keep what works and improve it as my needs change."
+    },
+    {
+      "type": "text",
+      "contentFr": "## Les idées principales\n\n- **Modulable** : chaque projet choisit son organisation. Un agent seul pour une petite tâche, ou un orchestrateur qui découpe le travail et le confie à plusieurs agents.\n- **Des rôles définis** : codeur, relecteur, chercheur, testeur, rédacteur ou encore designer. Chaque rôle a ses outils, son modèle et sa façon de rendre compte, et je peux en ajouter.\n- **Des skills réutilisables** : des méthodes écrites (faire un PDF propre, relire du code, préparer une présentation), souvent reprises de bonnes pratiques existantes puis adaptées, que n'importe quel modèle peut lire.\n- **Un suivi** : chaque fil de travail affiche son plan, chaque projet a son journal et sa mémoire, et tout ce que je dois faire ou valider arrive dans une seule liste.\n- **Chez moi** : tout tourne sur mon NAS. Les fichiers, la mémoire et l'historique restent chez moi.\n- **Une évolution continue** : Jacquard note ce qui coince et propose des corrections de son propre code sur une branche à part. Je relis, puis je décide.",
+      "contentEn": "## Main ideas\n\n- **Modular**: each project picks its own setup. A single agent for a small task, or an orchestrator that splits the work and hands it to several agents.\n- **Defined roles**: coder, reviewer, researcher, tester, writer or designer. Each role has its tools, its model and its way of reporting back, and I can add new ones.\n- **Reusable skills**: written methods (making a clean PDF, reviewing code, preparing a presentation), often taken from existing good practice and adapted, that any model can read.\n- **Tracking**: each work thread shows its plan, each project has its log and memory, and everything I need to do or approve lands in a single list.\n- **At home**: everything runs on my NAS. Files, memory and history stay with me.\n- **Continuous improvement**: Jacquard notes what goes wrong and proposes fixes to its own code on a separate branch. I review them, then I decide."
+    },
+    {
+      "type": "image",
+      "src": "jacquard/images/bureau-sombre.png",
+      "captionFr": "L'interface sur ordinateur, avec des données de démonstration. Les projets sont à gauche, la conversation au centre et les agents en cours à droite.",
+      "captionEn": "The desktop interface, with demo data. Projects on the left, the conversation in the middle, running agents on the right."
+    },
+    {
+      "type": "text",
+      "contentFr": "## Comment ça marche\n\nJacquard ne contient aucun modèle d'IA. Il lance les outils officiels des fournisseurs (Claude Code pour Claude, Codex pour ChatGPT, Antigravity pour Gemini) ou des modèles locaux, leur donne les mêmes outils et contrôle ce qu'ils font.\n\nQuand je fais une demande, un coordinateur la range dans le bon projet. Chaque projet a son propre agent, avec son but, ses règles et sa mémoire. Cet agent peut lancer d'autres agents en parallèle : par exemple un qui écrit le code et un second, sur un autre modèle, qui le relit.\n\nSi un modèle n'a plus de quota ou ne sait pas faire une tâche, le travail passe à un autre et Jacquard me dit lequel. Les agents ont environ 140 outils à disposition : fichiers, mails et agenda en lecture et en brouillon, documents Word, Excel, PowerPoint et PDF, services du serveur. La mémoire reste chez moi, dans de simples fichiers.",
+      "contentEn": "## How it works\n\nJacquard contains no AI model of its own. It runs the providers' official tools (Claude Code for Claude, Codex for ChatGPT, Antigravity for Gemini) or local models, gives them the same set of tools and checks what they do.\n\nWhen I make a request, a coordinator files it into the right project. Each project has its own agent, with its goal, rules and memory. That agent can start other agents in parallel: for example one that writes the code and a second one, on another model, that reviews it.\n\nIf a model runs out of quota or can't handle a task, the work moves to another one and Jacquard tells me which. Agents have about 140 tools available: files, email and calendar (read and draft only), Word, Excel, PowerPoint and PDF documents, server services. Memory stays at home, in plain files."
+    },
+    {
+      "type": "image",
+      "src": "jacquard/images/bureau-clair.png",
+      "captionFr": "Un agent rend son travail dans un projet (thème clair, données de démonstration).",
+      "captionEn": "An agent hands in its work inside a project (light theme, demo data)."
+    },
+    {
+      "type": "text",
+      "contentFr": "## Un garde écrit en code\n\nÉcrire dans les consignes d'une IA « n'envoie rien sans mon accord » ne suffit pas : un modèle peut l'oublier ou mal comprendre. Dans Jacquard, chaque action d'un agent passe d'abord par un programme séparé, le garde, que les agents ne peuvent pas modifier.\n\nUn mail, un message ou une publication reste à l'état de brouillon. Ce qui supprime, dépense ou sort de la machine attend dans une liste « En attente de toi », et c'est moi qui valide, sur l'ordinateur ou sur le téléphone. Un agent ne peut pas donner à un autre plus de droits qu'il n'en a lui-même, et un projet marqué sensible n'utilise que des modèles locaux.\n\nEn robotique, on fait pareil : on ne compte pas sur le contrôleur pour rester prudent, on limite ce qu'il a le droit de commander.",
+      "contentEn": "## A guard written in code\n\nWriting \"don't send anything without my approval\" in an AI's instructions is not enough: a model can forget it or misread it. In Jacquard, every agent action first goes through a separate program, the guard, which agents cannot modify.\n\nAn email, a message or a post stays a draft. Anything that deletes, spends money or leaves the machine waits in a \"Waiting for you\" list, and I approve it from my computer or my phone. An agent cannot give another agent more rights than it has itself, and a project marked as sensitive only uses local models.\n\nIn robotics we do the same: you don't rely on the controller to be careful, you limit what it is allowed to command."
+    },
+    {
+      "type": "image",
+      "size": "small",
+      "src": "jacquard/images/telephone.png",
+      "captionFr": "Sur téléphone, avec la version serveur.",
+      "captionEn": "On the phone, with the server edition."
+    },
+    {
+      "type": "text",
+      "contentFr": "## Comparé aux autres harnais d'agents\n\nUn harnais, c'est le programme qui entoure un modèle d'IA : il lui donne des outils, gère ses droits et enchaîne ses actions. Il en existe déjà de très bons, et Jacquard ne cherche pas à faire mieux qu'eux pour écrire du code. Il s'appuie sur eux.\n\n- **Claude Code et Codex** (Anthropic, OpenAI) sont excellents pour coder et ont un vrai contrôle des actions hors du modèle. Chacun reste lié à son fournisseur, avec une mémoire limitée au dépôt ou à la machine. Jacquard les utilise comme moteurs.\n- **Antigravity** (Google) accepte en partie plusieurs modèles, mais sans coordinateur par projet ni mémoire à long terme documentée.\n- **OpenClaw et Hermes Agent** tournent eux aussi en continu sur son propre serveur, avec une mémoire locale. Ils passent par des clés API payées à l'usage, et le contrôle des actions hors du modèle n'y est que partiel.\n- **Jacquard** utilise les abonnements que j'ai déjà, donne les mêmes outils et le même garde à tous les modèles, et passe tout seul à un autre modèle quand il en manque un.\n\nComparaison faite en décembre 2026 à partir de la documentation de chaque outil. Ces outils ont bien plus d'utilisateurs que Jacquard.",
+      "contentEn": "## Compared with other agent harnesses\n\nA harness is the program around an AI model: it gives the model tools, manages its rights and chains its actions. Very good ones already exist, and Jacquard doesn't try to beat them at writing code. It builds on them.\n\n- **Claude Code and Codex** (Anthropic, OpenAI) are excellent for coding and enforce real limits outside the model. Each stays tied to its provider, with memory limited to a repository or a machine. Jacquard uses them as engines.\n- **Antigravity** (Google) partly supports several models, but has no per-project coordinator and no documented long-term memory.\n- **OpenClaw and Hermes Agent** also run around the clock on your own server, with local memory. They rely on pay-per-use API keys, and their limits outside the model are only partial.\n- **Jacquard** uses the subscriptions I already have, gives every model the same tools and the same guard, and switches to another model on its own when one is missing.\n\nComparison made in December 2026 from each tool's documentation. These tools have far more users than Jacquard."
+    },
+    {
+      "type": "text",
+      "contentFr": "## Deux versions\n\nLe même code existe en deux versions, toutes deux open source :\n\n- **Version classique** : une application de bureau pour Windows ou Linux, qui s'installe en une fois et tourne tant que l'ordinateur est allumé. Tout le code est dans ce dépôt : [github.com/SHuttooo/jacquard](https://github.com/SHuttooo/jacquard)\n- **Version NAS** : une installation Docker en une commande sur un NAS, un mini PC ou un serveur Linux. Elle tourne en continu, reste accessible depuis le téléphone et se branche sur les services déjà installés (photos, documents, médias). C'est celle que j'utilise : [github.com/SHuttooo/jacquard-server](https://github.com/SHuttooo/jacquard-server)",
+      "contentEn": "## Two editions\n\nThe same code comes in two editions, both open source:\n\n- **Classic edition**: a desktop app for Windows or Linux, installed once, running while the computer is on. All the code lives in this repository: [github.com/SHuttooo/jacquard](https://github.com/SHuttooo/jacquard)\n- **NAS edition**: a one-command Docker install on a NAS, a mini PC or a Linux server. It runs around the clock, is reachable from the phone and connects to the services already installed (photos, documents, media). This is the one I use: [github.com/SHuttooo/jacquard-server](https://github.com/SHuttooo/jacquard-server)"
+    },
+    {
+      "type": "text",
+      "contentFr": "## Limites\n\nLe projet est jeune et je suis à peu près le seul à l'avoir testé, surtout sur un NAS et un PC Windows. Linux fonctionne mais a moins servi, et les installeurs ne sont pas encore signés. Jacquard sait préparer ses propres corrections sur une branche de test et les faire relire par un autre modèle, mais je vérifie encore la plupart d'entre elles avant leur mise en service.",
+      "contentEn": "## Limits\n\nThe project is young and I am more or less its only tester, mostly on a NAS and a Windows PC. Linux works but has seen less use, and the installers are not signed yet. Jacquard can prepare its own fixes on a test branch and have another model review them, but I still check most of them before they go live."
+    },
+    {
+      "type": "text",
+      "contentFr": "## Ce que ça m'a appris\n\nJe l'ai construit comme un système robotique : des tâches découpées, des droits clairs pour chaque agent, un journal de tout ce qui tourne, et des cas d'échec prévus (quota épuisé, outil absent, modèle qui se trompe). J'ai aussi appris à ne pas croire un agent qui dit « c'est fait » tant que je n'ai pas vu le fichier, le test ou la sortie.",
+      "contentEn": "## What I learned\n\nI built it like a robotic system: split tasks, clear rights for each agent, a log of everything that runs, and planned failure cases (exhausted quota, missing tool, model getting it wrong). I also learned not to trust an agent that says \"done\" until I have seen the file, the test or the output."
+    }
+  ]
+}

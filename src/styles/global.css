@@ -1103,3 +1103,7 @@ html.dark .skill-tool-examples{--project-link-bg:#24344c;--project-link-text:#c1
  .proj-detail .chap-tabs{display:grid;grid-template-columns:1fr;gap:8px}
  .project-pagination{gap:18px;margin-top:24px;padding-top:20px}.project-pagination>a{font-size:17px}
 }
+
+/* Image de couverture propre a chaque langue (thumbEn) */
+body:not(.lang-en) .thumb-en{display:none!important}
+body.lang-en .thumb-fr{display:none!important}
