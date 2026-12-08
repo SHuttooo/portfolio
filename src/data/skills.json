@@ -45,7 +45,8 @@
       "pendule-inverse",
       "so101",
       "voitures-rc",
-      "sites-vitrines"
+      "sites-vitrines",
+      "jacquard"
     ],
     "essentialSkills": [
       0,
@@ -132,21 +133,14 @@
       "Imitation learning (LeRobot, ACT)",
       "Teleoperation"
     ],
-    "levels": [
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      2
-    ],
-    "noteFr": "Notions en robot learning, avec une importante assistance IA pour le code. Je pilote les essais et le diagnostic ; je n’ai pas encore étudié toute l’implémentation.",
-    "noteEn": "Foundational robot learning knowledge, with substantial AI coding assistance. I lead testing and diagnosis; I have not yet studied the full implementation.",
+    "levels": [2, 2, 2, 2, 2, 2, 2],
+    "noteFr": "Niveau intermédiaire en robot learning, avec une importante assistance IA pour le code. Je pilote les essais et le diagnostic ; je n’ai pas encore étudié toute l’implémentation.",
+    "noteEn": "Intermediate robot learning knowledge, with substantial AI coding assistance. I lead testing and diagnosis; I have not yet studied the full implementation.",
     "project": "so101",
     "previewFr": "PPO · MuJoCo · LeRobot",
     "previewEn": "PPO · MuJoCo · LeRobot",
     "projects": [
+      "bipede",
       "easy21-rl",
       "pendule-inverse",
       "so101",

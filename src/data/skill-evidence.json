@@ -67,6 +67,14 @@
     "ros2-labs": {
       "fr": "Robot météo",
       "en": "Weather robot"
+    },
+    "jacquard": {
+      "fr": "Jacquard",
+      "en": "Jacquard"
+    },
+    "bipede": {
+      "fr": "Locomotion bipède",
+      "en": "Biped locomotion"
     }
   },
   "skills": {
@@ -106,6 +114,11 @@
       },
       {
         "id": "serre"
+      },
+      {
+        "id": "jacquard",
+        "detailFr": "Node.js · interface web",
+        "detailEn": "Node.js · web app"
       }
     ],
     "Git · Linux · Makefile": [
@@ -126,6 +139,11 @@
       }
     ],
     "AI-assisted development (Codex · Claude Code)": [
+      {
+        "id": "jacquard",
+        "detailFr": "Harnais d'agents IA",
+        "detailEn": "AI agent harness"
+      },
       {
         "id": "pendule-inverse",
         "detailFr": "Code assisté par Claude",
@@ -188,6 +206,11 @@
     "State machine": [],
     "Reinforcement learning (PPO, MuJoCo)": [
       {
+        "id": "bipede",
+        "detailFr": "PPO · MuJoCo MJX",
+        "detailEn": "PPO · MuJoCo MJX"
+      },
+      {
         "id": "pendule-inverse",
         "section": 13
       }
@@ -219,6 +242,9 @@
       }
     ],
     "Reward design & curriculum": [
+      {
+        "id": "bipede"
+      },
       {
         "id": "pendule-inverse",
         "section": 16
